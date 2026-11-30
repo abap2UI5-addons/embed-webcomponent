@@ -162,6 +162,7 @@ test('errors: the body verbatim, the status without one, protocol mismatch, netw
     { ok: false, status: 503, body: '  ' },
     answer('X'),
     new Error('offline'),
+    { ok: false, status: 504, body: 'timeout' },
   ]);
   t.roundtrip = ((orig) => async (b) => {
     const r = await orig(b);
@@ -176,6 +177,8 @@ test('errors: the body verbatim, the status without one, protocol mismatch, netw
   assert.match(httpErrorText(500, 'x'.repeat(ERROR_TEXT_MAX + 5)), /\(5 more characters\)$/);
   await assert.rejects(s.start('Z'), /Protocol mismatch/);
   await assert.rejects(s.start('Z'), (e) => e.retry && /Network error: offline/.test(e.message));
+  // a 504: the backend has the request and may still commit it - no Retry
+  await assert.rejects(s.start('Z'), (e) => e.status === 504 && !e.retry);
   assert.equal(s.busy, false);
 });
 
