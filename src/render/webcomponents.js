@@ -1,7 +1,7 @@
 /*
  * The web components this frontend renders - and only those, so the bundle
  * carries no component it never creates. Keep in sync with the mappers
- * (test/unit/registry.test.mjs checks every tag a mapper uses is imported).
+ * (test/unit/render.test.mjs checks every tag a mapper uses is imported).
  *
  * Icons and the non-default themes load on demand (dynamic imports the
  * bundler splits into chunks next to the bundle).

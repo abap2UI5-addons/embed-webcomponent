@@ -326,7 +326,7 @@ export class Session {
       // the answer of a roundtrip the end overtook (the element removed, or
       // restarted with another app): nothing of it is adopted, shown or run
       if (this.ended) return null;
-      if (!res.ok) throw new ProtocolError(httpErrorText(res.status, res.body), { status: res.status, retry: res.status >= 502 });
+      if (!res.ok) throw new ProtocolError(httpErrorText(res.status, res.body), { status: res.status, retry: res.status === 502 || res.status === 503 });
       let json;
       try {
         json = JSON.parse(res.body);

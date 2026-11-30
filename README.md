@@ -70,6 +70,15 @@ lists grow: `growing` / `growingThreshold` / `growingTriggerText` /
 
 The bundle registers `<abap2ui5-app>`; give the element a height.
 
+The package is not published on npm yet (it is marked `private` until a
+release workflow builds and publishes it). Until then, build it from a
+checkout - `npm ci && npm run build` writes `dist/abap2ui5-wc.js` and its
+`dist/chunks/` - and either serve `dist/` with your page (the plain-HTML
+snippet below), or install the built checkout into your app with
+`npm install /path/to/embed-webcomponent` (its entry points are `dist/`,
+so build first); the package-name imports in the React and Vue snippets
+then resolve to that local copy.
+
 ```html
 <!-- plain HTML -->
 <script type="module" src="/assets/abap2ui5-wc.js"></script>

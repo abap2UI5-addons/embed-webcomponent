@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Retry** is offered after a 502 or 503 only, as documented and as the
+  UI5 frontend does - no longer after a 504 (the backend has the request
+  and may still commit it) or any higher status.
+- **`device>/browser/name`** and `S_DEVICE.BROWSER.NAME` carry
+  sap.ui.Device's codes (`cr`, `ff`, `sf`, `ed`) instead of `chrome`,
+  `firefox`, `safari`, `edge`.
 - **Package**: marked `private` again. It is not on npm, nothing builds it
   before a pack (no `prepack`), and `main` and `exports` point at `dist/`,
   which is not committed - so an `npm publish` from a checkout would have

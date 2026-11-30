@@ -101,6 +101,7 @@ test('the device> named model', () => {
   assert.equal(compileProperty('{device>/system/phone}').get(ctx), true);
   assert.equal(compileProperty("{= ${device>/orientation/portrait} ? 'P' : 'L' }").get(ctx), 'P');
   assert.equal(compileProperty('{device>/system/phone}').target(ctx), null, 'one-way');
+  assert.equal(device.get('/browser/name'), 'cr', 'sap.ui.Device.browser.BROWSER.CHROME');
 });
 
 test('aggregation bindings with sorter and paging', () => {
