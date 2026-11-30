@@ -20,9 +20,10 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'demo', 'abap');
 const args = process.argv.slice(2);
-const local = args.find((a) => !a.startsWith('--'));
 const refIdx = args.indexOf('--ref');
-if (!local) {
+// the checkout is the one argument that is neither a flag nor the value of --ref
+const local = args.find((a, i) => !a.startsWith('--') && !(refIdx >= 0 && i === refIdx + 1));
+if (!local || (refIdx >= 0 && (!args[refIdx + 1] || args[refIdx + 1].startsWith('--')))) {
   console.error('usage: node scripts/vendor-samples.mjs /path/to/samples [--ref <rev>]');
   process.exit(2);
 }
