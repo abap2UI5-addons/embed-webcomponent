@@ -1,7 +1,7 @@
 /*
  * @abap2ui5/embed-webcomponent - the types of the custom element, its
  * events and the exported building blocks. The element's configuration is
- * its attributes (see README "Embedding").
+ * its attributes (see README "Usage").
  */
 
 export interface Abap2UI5RouteDetail {
@@ -63,7 +63,7 @@ export declare class Session {
   readonly lastResponse: unknown;
   readonly roundtrips: number;
   start(app: string): Promise<unknown>;
-  fire(slot: string, event: string, args?: unknown[], flags?: { useMainModel?: boolean; queueLast?: boolean; noBusy?: boolean; hash?: string }): Promise<unknown>;
+  fire(slot: string, event: string, args?: unknown[], flags?: { useMainModel?: boolean; queueLast?: boolean; noBusy?: boolean; hash?: string; timer?: boolean }): Promise<unknown>;
   /** re-send the last request (the same body); null when there is none or a roundtrip runs */
   retry(): Promise<unknown>;
   closeSlot(slot: string): void;
@@ -77,6 +77,8 @@ export declare class ProtocolError extends Error {
 }
 
 export declare const PROTOCOL: number;
+/** every wire protocol this frontend reads; a response declaring another is refused */
+export declare const PROTOCOLS: readonly number[];
 
 export declare class Abap2UI5App extends HTMLElement {
   /** extra request headers (Authorization, sap-client); a new object assigned later is used from the next request on */
@@ -114,6 +116,8 @@ export declare function createFetchTransport(options: {
 
 /** Add or extend the frontend's own texts of a language ('fr'); the keys are those of src/ui/texts.js. */
 export declare function defineTexts(language: string, texts: Record<string, string>): void;
+/** The text function of a language: t(key, ...args) with `{0}`, `{1}` filled in. */
+export declare function textsFor(language: string): ((key: string, ...args: unknown[]) => string) & { language: string };
 
 /** A mapper for a control of your own (`z2ui5.cc.MyControl`); see src/render/registry.js for the shape. */
 export declare function defineControl(name: string, mapper: Record<string, unknown>): void;
