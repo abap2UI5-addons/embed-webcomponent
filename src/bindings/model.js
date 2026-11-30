@@ -85,10 +85,13 @@ export function createDeviceModel(win = globalThis.window) {
     const h = win ? win.innerHeight : 800;
     const ua = (win && win.navigator && win.navigator.userAgent) || '';
     const touch = !!(win && ('ontouchstart' in win || (win.navigator && win.navigator.maxTouchPoints > 0)));
-    const browser = /Firefox\/(\d+)/.exec(ua) ? ['firefox', /Firefox\/(\d+)/.exec(ua)[1]]
-      : /Edg\/(\d+)/.exec(ua) ? ['edge', /Edg\/(\d+)/.exec(ua)[1]]
-        : /Chrome\/(\d+)/.exec(ua) ? ['chrome', /Chrome\/(\d+)/.exec(ua)[1]]
-          : /Version\/(\d+).*Safari/.exec(ua) ? ['safari', /Version\/(\d+)/.exec(ua)[1]] : ['unknown', ''];
+    // sap.ui.Device.browser.BROWSER's codes: what a view compares
+    // ${device>/browser/name} with, and what the UI5 frontend sends as
+    // S_DEVICE.BROWSER.NAME
+    const browser = /Firefox\/(\d+)/.exec(ua) ? ['ff', /Firefox\/(\d+)/.exec(ua)[1]]
+      : /Edg\/(\d+)/.exec(ua) ? ['ed', /Edg\/(\d+)/.exec(ua)[1]]
+        : /Chrome\/(\d+)/.exec(ua) ? ['cr', /Chrome\/(\d+)/.exec(ua)[1]]
+          : /Version\/(\d+).*Safari/.exec(ua) ? ['sf', /Version\/(\d+)/.exec(ua)[1]] : ['unknown', ''];
     const os = /Windows NT ([\d.]+)/.exec(ua) ? ['win', /Windows NT ([\d.]+)/.exec(ua)[1]]
       : /Mac OS X ([\d_]+)/.exec(ua) ? ['mac', /Mac OS X ([\d_]+)/.exec(ua)[1].replace(/_/g, '.')]
         : /Android ([\d.]+)/.exec(ua) ? ['Android', /Android ([\d.]+)/.exec(ua)[1]]
