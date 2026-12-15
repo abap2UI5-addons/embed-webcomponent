@@ -1,6 +1,6 @@
 /*
  * VENDORED - do not edit. abap2UI5/mcp-server lib/viewxml.mjs
- * at commit 53555b020baf4f95e3fde0f3edc9afcee4a3c5e1, copied unchanged by scripts/vendor-agent.mjs
+ * at commit 1c182f69a73d1ba4a75b27644a9fe9cab2e87047, copied unchanged by scripts/vendor-agent.mjs
  * (`npm run vendor`); `npm run vendor:check` and test/unit/vendor.test.mjs
  * fail when this copy drifts. Change it upstream, then re-vendor.
  */
