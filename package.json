@@ -62,11 +62,11 @@
     "@abap2ui5/node-runtime": "1.152.0",
     "@abaplint/transpiler-cli": "2.14.41",
     "@eslint/js": "10.0.1",
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "eslint": "10.17.0",
     "express": "5.3.0",
-    "globals": "17.15.0",
+    "globals": "17.15.1",
     "happy-dom": "21.0.4",
-    "vite": "8.4.2"
+    "vite": "8.4.6"
   }
 }
