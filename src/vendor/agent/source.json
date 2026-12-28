@@ -1,9 +1,9 @@
 {
   "repository": "abap2UI5/mcp-server",
-  "commit": "53555b020baf4f95e3fde0f3edc9afcee4a3c5e1",
+  "commit": "f2faf9b0d1f05e8f133003d5892aae4067c72f8f",
   "files": {
-    "src/vendor/agent/viewxml.mjs": "faa80c574dfd689e1c4c09d0ffd634cc50dacbc05cec043d860d6db1ab389bd3",
-    "src/vendor/agent/snapshot.mjs": "cb1e059749985ac40d80b71c03102f19c1a1560c27dad91c020b4c97409ede38",
-    "src/vendor/agent/appclient.mjs": "4e7602523584032f1ceff920bf677b3ac298bb8bd029da926d00a6e85e3fd531"
+    "src/vendor/agent/viewxml.mjs": "fc124b2f5b349e4160b37043b1a1e5a74813be824b438e5e3bd859b4705cb7db",
+    "src/vendor/agent/snapshot.mjs": "f4e4db014e7d3ee1c386de3429896747ff0b0bb23b9cfba36549cb2d435662f7",
+    "src/vendor/agent/appclient.mjs": "ded793a5ee428a879fd1a7c3916b8f31a23542a908a41d3b7048ee1d86cb038f"
   }
 }
